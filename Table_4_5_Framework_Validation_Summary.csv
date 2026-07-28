@@ -1,4 +1,4 @@
-Evaluation Metric,Deterministic RSM Baseline,GP-NSGA-II Framework,Quantified Improvement,Statistical Test Result (p-value),Statistical Decision (Hypothesis 2)
-Mean Chemical Wastage Index,0.50 kg,0.00 kg,100.0% Savings,t = 34.24 (p < 0.001),Reject Null (Significant Reduction)
-Mean Process Failure Probability,33.2%,1.1%,96.8% Reduction,t = 49.05 (p < 0.001),Reject Null (Significant Reduction)
-Active Preservation Cost ($/m^3),$342.50,$278.20,18.8% Cost Reduction,Wilcoxon W < 0.01,Supported
+Evaluation Metric	Deterministic RSM Baseline	GP-NSGA-II Framework	Quantified Improvement	Statistical Test Result (p-value)	Statistical Decision (Hypothesis 2)
+Mean Chemical Wastage Index	0.50 kg	0.00 kg	100.0% Savings	t = 34.24 (p < 0.001)	Reject Null (Significant Reduction)
+Mean Process Failure Probability	33.20%	1.10%	96.8% Reduction	t = 49.05 (p < 0.001)	Reject Null (Significant Reduction)
+Active Preservation Cost ($/m^3)	$342.50 	$278.20 	18.8% Cost Reduction	Wilcoxon W < 0.01	Supported
