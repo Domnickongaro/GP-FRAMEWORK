@@ -21,29 +21,24 @@ Interactive deployment dashboard integrating **Aleatoric, Moisture, and Density 
 st.sidebar.header("🎛️ Input Parameter Control Panel")
 
 st.sidebar.subheader("Systemic Setpoints (Process)")
-pressure = st.sidebar.slider("Treatment Pressure (bar)", 10.0, 14.0, 12.0, 0.1)
-concentration = st.sidebar.slider("Active Concentration (%)", 2.0, 4.0, 3.0, 0.1)
+pressure = st.sidebar.slider("Treatment Pressure (bar)", 0.0, 14.0, 12.0, 0.1)
+concentration = st.sidebar.slider("Active Concentration (%)", 0.0, 20.0, 3.0, 0.1)
 
 st.sidebar.subheader("Aleatoric & Material Covariates")
-moisture_content = st.sidebar.slider("Initial Moisture Content (%)", 12.0, 30.0, 18.0, 0.5)
-wood_density = st.sidebar.slider("Basic Wood Density (kg/m^3)", 450.0, 650.0, 550.0, 5.0)
+moisture_content = st.sidebar.slider("Initial Moisture Content (%)", 7.0, 70.0, 18.0, 0.5)
+wood_density = st.sidebar.slider("Basic Wood Density (kg/m^3)", 350.0, 1200.0, 550.0, 5.0)
 batch_lots = st.sidebar.slider("Simulated Timber Batches", 50, 500, 100, 10)
 
-# 3. Load Datasets Directly from the Framework Folder (Corrected Variable Declarations)
+# 3. Load Datasets Silently from the Framework Folder
 stage5_path_rel = 'Table_4_4_Optimal_Operating_Setpoints.csv'
 stage6_path_rel = 'Table_4_5_Framework_Validation_Summary.csv'
 
-st.sidebar.markdown("---")
-st.sidebar.subheader("📂 Artifact Status")
-
 if os.path.exists(stage5_path_rel):
-    st.sidebar.success("Stage 5 Pareto Front Loaded")
     df_opt = pd.read_csv(stage5_path_rel)
 else:
-    st.sidebar.info("Using cloud fallback Pareto dataset.")
     df_opt = pd.DataFrame({
-        'Treatment Pressure (bar)': np.linspace(10, 14, 20),
-        'Active Concentration (%)': np.linspace(2, 4, 20),
+        'Treatment Pressure (bar)': np.linspace(0, 14, 20),
+        'Active Concentration (%)': np.linspace(0, 20, 20),
         'Predicted Retention (kg/m^3)': np.linspace(15, 28, 20),
         'Estimated Cost Index ($)': np.linspace(250, 350, 20)
     })
