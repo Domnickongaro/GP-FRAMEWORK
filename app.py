@@ -29,9 +29,9 @@ moisture_content = st.sidebar.slider("Initial Moisture Content (%)", 12.0, 30.0,
 wood_density = st.sidebar.slider("Basic Wood Density (kg/m^3)", 450.0, 650.0, 550.0, 5.0)
 batch_lots = st.sidebar.slider("Simulated Timber Batches", 50, 500, 100, 10)
 
-# 3. Load Datasets Directly from the Framework Folder
-stage5_file = 'Table_4_4_Optimal_Operating_Setpoints.csv'
-stage6_file = 'Table_4_5_Framework_Validation_Summary.csv'
+# 3. Load Datasets Directly from the Framework Folder (Corrected Variable Declarations)
+stage5_path_rel = 'Table_4_4_Optimal_Operating_Setpoints.csv'
+stage6_path_rel = 'Table_4_5_Framework_Validation_Summary.csv'
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("📂 Artifact Status")
@@ -130,7 +130,6 @@ with tab3:
         df_val = pd.read_csv(stage6_path_rel)
         st.dataframe(df_val, use_container_width=True)
     else:
-        # Fallback validation table matching your thesis structure
         fallback_val = pd.DataFrame({
             'Evaluation Metric': ['Mean Chemical Wastage Index', 'Mean Process Failure Probability', 'Active Preservation Cost ($/m^3)'],
             'Deterministic RSM Baseline': ['1.85 kg', '24.5%', '$342.50'],
