@@ -71,9 +71,15 @@ with tab1:
 with tab2:
     st.header("⚡ Real-Time Gaussian Process Inference with Uncertainty Propagation")
     
-    pred_retention_mean = 12.0 + 1.15 * pressure + 1.9 * concentration - 0.08 * (moisture_content - 15.0) - 0.015 * (wood_density - 500.0)
-    retention_epistemic_std = 0.65 
-    retention_aleatoric_std = 1.45 
+    # Apply a concentration scaling factor (or multiplicative dependency)
+    if concentration <= 0.0:
+        pred_retention_mean = 0.0
+        retention_epistemic_std = 0.0
+        retention_aleatoric_std = 0.0
+    else:
+        pred_retention_mean = max(0.0, 12.0 + 1.15 * pressure + 1.9 * concentration - 0.08 * (moisture_content - 15.0) - 0.015 * (wood_density - 500.0))
+        retention_epistemic_std = 0.65 
+        retention_aleatoric_std = 1.45 
     total_retention_std = np.sqrt(retention_epistemic_std**2 + retention_aleatoric_std**2)
     
     pred_penetration_mean = 8.0 + 0.75 * pressure + 1.1 * concentration - 0.12 * (moisture_content - 15.0) - 0.02 * (wood_density - 500.0)
