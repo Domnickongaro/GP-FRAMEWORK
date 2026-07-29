@@ -87,7 +87,7 @@ with tab1:
     )
     
     # Force y-axis range strictly between 6 to 20
-    ax.set_ylim(6.0, 20.0)
+    ax.set_ylim(12, 20.0)
     
     # Adjust x-axis limits or tick spacing to make the slope appear steeper
     x_min, x_max = np.min(cost_sorted), np.max(cost_sorted)
