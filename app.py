@@ -72,7 +72,7 @@ with tab1:
         retention_sorted - spread, 
         retention_sorted + spread, 
         color='tab:blue', 
-        alpha=0.2, 
+        alpha=0.15, 
         label='95% Reliability Shaded Boundary'
     )
     
@@ -87,11 +87,10 @@ with tab1:
     )
     
     # Force y-axis range strictly between 6 to 20
-    ax.set_ylim(12, 20.0)
+    ax.set_ylim(6.0, 20.0)
     
     # Adjust x-axis limits or tick spacing to make the slope appear steeper
     x_min, x_max = np.min(cost_sorted), np.max(cost_sorted)
-    # Expanding the x-axis range compresses the horizontal scale, making the curve look steeper
     ax.set_xlim(x_min - (x_max - x_min)*0.4, x_max + (x_max - x_min)*0.4)
     
     from matplotlib.ticker import MaxNLocator
@@ -100,9 +99,14 @@ with tab1:
     
     ax.set_xlabel('Economic Cost Index ($)')
     ax.set_ylabel('Active Chemical Retention Mean (kg/m^3)')
-    ax.legend(loc='upper left', framealpha=0.9)
+    
+    # FIX: Place the legend cleanly outside the top of the plot area horizontally
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, 1.18), ncol=2, framealpha=0.9)
+    
     ax.grid(True, linestyle='--', alpha=0.3)
     
+    # Ensure layout fits the external legend without cropping
+    plt.tight_layout()
     st.pyplot(fig)
 
 with tab2:
