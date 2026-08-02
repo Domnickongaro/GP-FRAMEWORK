@@ -40,7 +40,7 @@ else:
         'Treatment Pressure (bar)': np.linspace(0, 14, 20),
         'Active Concentration (%)': np.linspace(0, 20, 20),
         'Predicted Retention (kg/m^3)': np.linspace(15, 28, 20),
-        'Estimated Cost Index ($)': np.linspace(250, 350, 20)
+        'Estimated Cost Index (Kes)': np.linspace(250, 350, 20)
     })
 
 # 4. Main Dashboard Layout Tabs
@@ -55,7 +55,7 @@ with tab1:
     st.markdown("Visualizing the trade-off between **Economic Cost Index** and **Robust Retention** with a gradient-shaded reliability boundary.")
     
     fig, ax = plt.subplots(figsize=(10, 5))
-    cost = df_opt['Estimated Cost Index ($)'] if 'Estimated Cost Index ($)' in df_opt.columns else df_opt.iloc[:, 3]
+    cost = df_opt['Estimated Cost Index (Kes)'] if 'Estimated Cost Index (Kes)' in df_opt.columns else df_opt.iloc[:, 3]
     retention = df_opt['Predicted Retention (kg/m^3)'] if 'Predicted Retention (kg/m^3)' in df_opt.columns else df_opt.iloc[:, 2]
     
     # Sort values by cost to ensure smooth shading bands if data is unsorted
@@ -97,7 +97,7 @@ with tab1:
     ax.yaxis.set_major_locator(MaxNLocator(nbins=6))
     ax.xaxis.set_major_locator(MaxNLocator(nbins=6))
     
-    ax.set_xlabel('Economic Cost Index ($)')
+    ax.set_xlabel('Economic Cost Index (Kes)')
     ax.set_ylabel('Active Chemical Retention Mean (kg/m^3)')
     
     # FIX: Place the legend cleanly outside the top of the plot area horizontally
@@ -139,7 +139,7 @@ with tab2:
         f"{pred_penetration_mean:.2f} mm", 
         delta=f"± {1.96*penetration_std:.2f} (95% CI)"
     )
-    col3.metric("Estimated Cost Index", f"${sim_cost:.2f}", delta="-18.8% vs RSM", delta_color="inverse")
+    col3.metric("Estimated Cost Index", f"Kes{sim_cost:.2f}", delta="-18.8% vs RSM", delta_color="inverse")
 
     st.markdown("---")
     col_a, col_b = st.columns(2)
